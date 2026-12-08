@@ -7,8 +7,8 @@
     "articles": 5458
   },
   "prompt-factory": {
-    "revision": "b53da21b2defa3c9a99efb69795494cfa17b4db6",
-    "commit_date": "2026-11-19",
+    "revision": "f58fbf0ed87e7eef13c07840aff552f1ead7ee93",
+    "commit_date": "2026-12-08",
     "tests": 15,
     "scenarios": 34
   }
