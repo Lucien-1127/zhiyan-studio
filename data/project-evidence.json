@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "zhiyan-legal": {
-    "revision": "a318f8bbd3199c752116f1daef3825a2e34453ca",
-    "commit_date": "2026-12-10",
+    "revision": "2c54cb85f6c9924c8f86446f6f912e1723eec74f",
+    "commit_date": "2026-12-12",
     "laws": 22,
     "articles": 5458
   },
