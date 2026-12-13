@@ -1,23 +1,23 @@
 :root {
   color-scheme: light;
-  --paper: #f7f4eb;
-  --surface: #fffcf3;
-  --tint: #eeeadd;
-  --folio: #f2ead7;
-  --ink: #242d25;
-  --body: #414b40;
-  --muted: #616859;
-  --line: #c7c4b3;
-  --edge: #7d826f;
-  --accent: #2d5141;
-  --rust: #934724;
-  --button-text: #fffcf3;
-  --focus: #954025;
-  --deep: #243f34;
-  --deep-text: #faf5e8;
-  --deep-muted: #d7ddce;
-  --deep-detail: #ebbf93;
-  --deep-line: #758778;
+  --paper: #F6F7F5;
+  --surface: #ffffff;
+  --tint: #eef1ee;
+  --folio: #ffffff;
+  --ink: #17211b;
+  --body: #37423b;
+  --muted: #5d6a61;
+  --line: #c9d1ca;
+  --edge: #6f7f73;
+  --accent: #2b5945;
+  --rust: #b23a2e;
+  --button-text: #ffffff;
+  --focus: #b23a2e;
+  --deep: #2b5945;
+  --deep-text: #F6F7F5;
+  --deep-muted: #d8e2da;
+  --deep-detail: #f0c9c2;
+  --deep-line: #6f9180;
   --serif: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "Source Han Serif TC", "PMingLiU", Georgia, serif;
   --ease-out: cubic-bezier(.23, 1, .32, 1);
   font-family: system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
@@ -59,9 +59,9 @@ a { color: inherit; text-underline-offset: .27em; text-decoration-thickness: 1px
 img { display: block; width: 100%; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-::selection { background: #d5dec6; color: #1b3728; }
+::selection { background: #cfe0d4; color: #17211b; }
 h1, h2, h3 { line-height: 1.27; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 650; }
+h1, h2, h3 { font-family: system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; font-weight: 800; }
 h2 { font-size: clamp(1.9rem, 3.45vw, 3.1rem); letter-spacing: -.035em; text-wrap: balance; }
 h3 { font-size: 1.38rem; letter-spacing: -.02em; }
 .sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

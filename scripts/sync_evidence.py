@@ -1,7 +1,6 @@
-"""Refresh publicly reproducible site metrics from two pinned Git trees."""
+"""Refresh publicly reproducible site metrics from the pinned legal Git tree."""
 
 import argparse
-import ast
 from datetime import date
 import json
 from pathlib import Path
@@ -14,10 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT_PATH = Path("data/project-evidence.json")
 OWNER = "https://github.com/Lucien-1127"
 LAW_REPO = "zhiyan-legal"
-PROMPT_REPO = "prompt-factory"
 LAW_DIR = "data/articles"
-TEST_PATH = "scripts/test_validate_prompt_factory.py"
-SCENARIO_PATH = "evals/behavior-cases.json"
 BEGIN = "<!-- evidence:start -->"
 END = "<!-- evidence:end -->"
 
@@ -87,43 +83,17 @@ def law_counts(root, revision):
     return {"laws": laws, "articles": articles}
 
 
-def prompt_counts(test_source, cases):
-    module = ast.parse(test_source)
-    tests = set()
-    for cls in module.body:
-        if not isinstance(cls, ast.ClassDef):
-            continue
-        if not any(ast.unparse(base) in {"unittest.TestCase", "TestCase"} for base in cls.bases):
-            continue
-        for method in cls.body:
-            if isinstance(method, (ast.FunctionDef, ast.AsyncFunctionDef)) and method.name.startswith("test_"):
-                tests.add((cls.name, method.name))
-    if not isinstance(cases, dict) or not isinstance(cases.get("cases"), list):
-        raise ValueError("missing behavior scenarios")
-    ids = set()
-    for case in cases["cases"]:
-        key = case.get("id") if isinstance(case, dict) else None
-        if not isinstance(key, str) or not key.strip() or key in ids:
-            raise ValueError("missing or duplicate behavior scenario ID")
-        ids.add(key)
-    return {"tests": len(tests), "scenarios": len(ids)}
-
-
 def collect(args):
     with TemporaryDirectory() as temp:
         legal_root, legal = checkout(temp, LAW_REPO, args.legal_root)
-        prompt_root, prompts = checkout(temp, PROMPT_REPO, args.prompt_root)
         legal.update(law_counts(legal_root, legal["revision"]))
-        revision = prompts["revision"]
-        prompts.update(prompt_counts(git(prompt_root, "show", f"{revision}:{TEST_PATH}"),
-                                     decode(git(prompt_root, "show", f"{revision}:{SCENARIO_PATH}"))))
-    return {"schema": 1, LAW_REPO: legal, PROMPT_REPO: prompts}
+    return {"schema": 1, LAW_REPO: legal}
 
 
 def validate(data):
     if not isinstance(data, dict) or data.get("schema") != 1:
         raise ValueError("unexpected evidence schema")
-    for name, counters in [(LAW_REPO, ("laws", "articles")), (PROMPT_REPO, ("tests", "scenarios"))]:
+    for name, counters in [(LAW_REPO, ("laws", "articles"))]:
         source = data[name]
         if not re.fullmatch(r"[0-9a-f]{40}", source["revision"]):
             raise ValueError(f"invalid commit for {name}")
@@ -134,17 +104,14 @@ def validate(data):
 
 def render(data):
     validate(data)
-    laws, prompts = data[LAW_REPO], data[PROMPT_REPO]
+    laws = data[LAW_REPO]
     law = f"{OWNER}/{LAW_REPO}/tree/{laws['revision']}/{LAW_DIR}"
-    prompt = f"{OWNER}/{PROMPT_REPO}/blob/{prompts['revision']}"
     return f'''      <section class="project-evidence" aria-labelledby="evidence-title">
         <h3 id="evidence-title">公開工程數據</h3>
         <ul class="evidence-list">
           <li><strong>{laws['articles']:,} 條</strong><span>法律研究資料夾收錄 {laws['laws']} 部法規，各取最新收錄版本，排除空白與標記刪除的條次。</span><a href="{law}">核對法規快照</a></li>
-          <li><strong>{prompts['tests']:,} 項</strong><span>提示詞工廠驗證程式中定義的自動回歸測試方法。</span><a href="{prompt}/{TEST_PATH}">查看測試定義</a></li>
-          <li><strong>{prompts['scenarios']:,} 組</strong><span>提示詞工廠列有獨立編號的行為驗收情境。</span><a href="{prompt}/{SCENARIO_PATH}">查看情境與預期結果</a></li>
         </ul>
-        <p>來源版本日期：法律 {laws['commit_date']}、提示詞 {prompts['commit_date']}。<a href="./{SNAPSHOT_PATH.as_posix()}">下載數據</a> · <a href="{OWNER}/zhiyan-studio/actions/workflows/sync-evidence.yml">查看同步紀錄</a></p>
+        <p>來源版本日期：法律 {laws['commit_date']}。<a href="./{SNAPSHOT_PATH.as_posix()}">下載數據</a> · <a href="{OWNER}/zhiyan-studio/actions/workflows/sync-evidence.yml">查看同步紀錄</a></p>
       </section>'''
 
 
@@ -160,7 +127,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("refresh", "check"))
     parser.add_argument("--legal-root", type=Path, help="existing public zhiyan-legal checkout")
-    parser.add_argument("--prompt-root", type=Path, help="existing public prompt-factory checkout")
     args = parser.parse_args()
     snapshot = ROOT / SNAPSHOT_PATH
     index = ROOT / "index.html"
@@ -174,8 +140,7 @@ def main():
         snapshot.parent.mkdir(exist_ok=True)
         snapshot.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         index.write_text(new_page, encoding="utf-8")
-    print(f"Verified {data[LAW_REPO]['articles']:,} articles, {data[PROMPT_REPO]['tests']} test methods, "
-          f"{data[PROMPT_REPO]['scenarios']} behavior scenarios.")
+    print(f"Verified {data[LAW_REPO]['articles']:,} articles.")
 
 
 if __name__ == "__main__":

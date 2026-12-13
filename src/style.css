@@ -15,7 +15,7 @@
 .desktop-nav a, .mobile-nav nav a, footer nav a { color: var(--body); font-size: .93rem; text-decoration: none; font-weight: 580; }
 .desktop-nav a, footer nav a { display: inline-flex; min-height: 44px; align-items: center; }
 .mast-actions { gap: .7rem; }
-.button { justify-content: center; gap: .85rem; width: fit-content; min-height: 3rem; padding: .68rem 1.25rem; background: var(--accent); color: var(--button-text); border: 1px solid transparent; border-radius: 2px; font-weight: 650; text-decoration: none; line-height: 1.4; text-align: center; }
+.button { background: var(--rust); justify-content: center; gap: .85rem; width: fit-content; min-height: 3rem; padding: .68rem 1.25rem; background: var(--accent); color: var(--button-text); border: 1px solid transparent; border-radius: 2px; font-weight: 650; text-decoration: none; line-height: 1.4; text-align: center; }
 .button.compact { min-height: 2.75rem; padding: .55rem 1.05rem; font-size: .93rem; }
 .button.secondary { border-color: var(--edge); background: transparent; color: var(--ink); }
 .icon-button, .mobile-nav summary { min-width: 44px; min-height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid var(--edge); border-radius: 2px; line-height: 1; }
@@ -252,3 +252,19 @@ footer small { color: var(--muted); grid-column: 1/-1; }
   .sheet-radio:checked + label { border-color: Highlight; }
   .sheet-radio:focus-visible + label { outline-color: Highlight; }
 }
+
+/* 2026-12-13 改版：冷紙白＋深墨綠＋朱砂印章紅＋報紙編輯骨架 */
+.mast { border-bottom: 3px double var(--ink); }
+.kicker { color: var(--accent); font-family: ui-monospace, monospace; letter-spacing: .04em; }
+.hero h1 { font-weight: 900; letter-spacing: -.04em; }
+.hero h1 em { color: var(--accent); }
+.button { background: var(--rust); border-color: var(--rust); }
+.button.secondary { background: transparent; border-color: var(--edge); color: var(--ink); }
+.work-sheet { position: relative; border: 1px solid var(--ink); box-shadow: 6px 6px 0 var(--tint); }
+.stamp { position: absolute; right: 1rem; bottom: 1rem; display: grid; place-items: center; width: 4.6rem; height: 4.6rem; border: 2px solid var(--rust); border-radius: 50%; color: var(--rust); font-weight: 800; line-height: 1.25; text-align: center; transform: rotate(-8deg); background: color-mix(in srgb, var(--surface) 88%, transparent); }
+.stamp-inline { position: static; width: auto; height: auto; padding: .15rem .6rem; border-radius: 2px; transform: rotate(-3deg); margin-bottom: .8rem; }
+.plan.featured { outline: 2px solid var(--rust); outline-offset: -2px; }
+.section-heading { border-top: 3px solid var(--ink); padding-top: 1rem; }
+.deliver-grid article, .service-entries article { border-top: 2px solid var(--ink); }
+.price { color: var(--ink); font-family: system-ui, sans-serif; font-weight: 850; }
+.chat-open span { color: var(--rust); }
