@@ -82,7 +82,7 @@ contactForm.addEventListener('input', event => {
   discardDraft();
 });
 contactForm.addEventListener('change', discardDraft);
-contactForm.addEventListener('submit', event => {
+contactForm.addEventListener('submit', async event => {
   event.preventDefault();
   for (const field of [contactForm.elements.name, contactForm.elements.message]) {
     if (!field.value.trim()) {
@@ -100,11 +100,39 @@ contactForm.addEventListener('submit', event => {
     '煩惱類型：' + (read('service') || '未指定'), '預算範圍：' + (read('budget') || '尚未確定'),
     '', '目前最煩的重複事：', read('message')
   ].join('\r\n');
-  draftText.value = '主旨：' + subject + '\r\n\r\n' + body;
-  draftResult.hidden = false;
-  draftResult.scrollIntoView({ block: 'nearest' });
-  openDraft.href = contactMailto + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  draftText.focus({ preventScroll: true });
+  const status = document.querySelector('#formStatus');
+  const submitBtn = document.querySelector('#submitBtn');
+  submitBtn.disabled = true;
+  status.textContent = '送出中…';
+  try {
+    const payload = {
+      '稱呼': read('name'), '電子郵件': read('email'),
+      '想了解的方案': read('plan'), '煩惱類型': read('service') || '未指定',
+      '職業／公司': read('company') || '未填寫', '預算範圍': read('budget') || '尚未確定',
+      '你的煩惱': read('message'),
+      _subject: subject, _honey: read('_honey'), _captcha: 'false'
+    };
+    const response = await fetch('https://formsubmit.co/ajax/' + contactEmail, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.success === 'false' || result.success === false) {
+      throw new Error('send failed');
+    }
+    status.textContent = '已送出，謝謝你。通常一個工作天內回覆，也可以加 LINE（vbn920）先聊。';
+    contactForm.reset();
+    draftResult.hidden = true;
+  } catch {
+    status.textContent = '送出遇到問題，請用下方備援方式寄出，或加 LINE（vbn920）。';
+    draftText.value = '主旨：' + subject + '\r\n\r\n' + body;
+    draftResult.hidden = false;
+    openDraft.href = contactMailto + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    draftResult.scrollIntoView({ block: 'nearest' });
+  } finally {
+    submitBtn.disabled = false;
+  }
 });
 document.querySelector('#copyDraft').addEventListener('click', async () => {
   try {
@@ -122,7 +150,7 @@ const answers = [
   { keys: ['費用', '價格', '多少錢', '預算', '報價', '訂金', '退'], text: '先聊 15 分鐘免費。試做 NT$4,900，訂金 NT$1,000，檢查沒問題再付 NT$3,900，沒做到說好的訂金全退。之後固定做法 NT$12,900 起，資料隨問隨找 NT$24,900 起，月維運 NT$990 可選不綁約。' },
   { keys: ['檢查', '一頁紙', '視同'], text: '開工前一頁紙寫清含什麼、不含什麼、你要提供什麼、怎麼檢查。做完逐項一起打勾，沒問題再付尾款；交給你後 7 個工作天沒回覆，視同檢查通過。' },
   { keys: ['保證', '收入', '爆文', '排名', '不能', '邊界', '不做'], text: '我不保證營收、爆文或排名，也不取代律師醫師等專業判斷，不碰你的個人帳號、不群發。保證的是做到說好的東西，做不到退訂金。' },
-  { keys: ['開始', '聯絡', '洽談', '信箱', '郵件', 'email', 'gmail'], text: '可寄信到 ' + contactEmail + '、用表單準備草稿，或加 LINE（vbn920）。先聊 15 分鐘免費，不適合我會直說。' },
+  { keys: ['開始', '聯絡', '洽談', '信箱', '郵件', 'email', 'proton'], text: '可寄信到 ' + contactEmail + '、用表單直接送出，或加 LINE（vbn920）。先聊 15 分鐘免費，不適合我會直說。' },
   { keys: ['法律', '合約', '法規', '判決', '查證', '出處'], text: '查證類工作會附上出處，你可以自己對。重要結果仍需由合格專業人士確認，不構成法律意見。' },
   { keys: ['資料', '隨問隨找', '文件', '報價'], text: 'NT$24,900 起的方案會把你的菜單、價目、規定和常見問答整理好，問了就找得到，答不出來轉真人，不亂編。' }
 ];

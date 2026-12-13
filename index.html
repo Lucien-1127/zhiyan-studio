@@ -16,7 +16,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%232b5945'/%3E%3Cpath fill='%23F6F7F5' d='M7 7h3v18H7zm7 1h11v3H14zm0 7h11v3H14zm0 7h7v3h-7z'/%3E%3C/svg%3E">
   <!-- release-assets:start -->
   <link rel="stylesheet" href="./assets/site-48c8d552ccc8e6f1.css">
-  <script src="./assets/site-78d5dafc33b15261.js" defer></script>
+  <script src="./assets/site-b498d50d79a0c7ea.js" defer></script>
   <!-- release-assets:end -->
 </head>
 <body>
@@ -115,7 +115,7 @@
       <section class="project-evidence" aria-labelledby="evidence-title">
         <h3 id="evidence-title">公開工程數據</h3>
         <ul class="evidence-list">
-          <li><strong>5,458 條</strong><span>法律研究資料夾收錄 22 部法規，各取最新收錄版本，排除空白與標記刪除的條次。</span><a href="https://github.com/Lucien-1127/zhiyan-legal/tree/d514a4d353a3e6cd0ea00399987312a44ce93f14/data/articles">核對法規快照</a></li>
+          <li><strong>5,458 條</strong><span>法律研究資料夾收錄 22 部法規，各取最新收錄版本，排除空白與標記刪除的條次。</span><a href="https://github.com/Lucien-1127/zhiyan-legal/tree/2c54cb85f6c9924c8f86446f6f912e1723eec74f/data/articles">核對法規快照</a></li>
         </ul>
         <p>來源版本日期：法律 2026-12-12。<a href="./data/project-evidence.json">下載數據</a> · <a href="https://github.com/Lucien-1127/zhiyan-studio/actions/workflows/sync-evidence.yml">查看同步紀錄</a></p>
       </section>
@@ -147,10 +147,11 @@
 
     <section class="section contact" id="contact" aria-labelledby="contact-title"><div class="wrap split">
       <div class="intro"><p class="kicker">/0.7　先聊聊</p><h2 id="contact-title">你每天最煩的<br>重複事是什麼？</h2><p>告訴我現在怎麼做、每天花多久、希望少做什麼。智研在桃園提供全台遠距服務，通常會在一個工作天內回覆。</p>
-        <div class="contact-links"><a id="contact-email" href="mailto:l62665348@gmail.com">l62665348@gmail.com</a><a href="https://line.me/ti/p/~vbn920">加 LINE 聯絡・vbn920</a></div>
+        <div class="contact-links"><a id="contact-email" href="mailto:l62665348@proton.me">l62665348@proton.me</a><a href="https://line.me/ti/p/~vbn920">加 LINE 聯絡・vbn920</a></div>
       </div>
       <div class="form-box"><noscript><p>請直接點選電子郵件或 LINE 聯絡。</p></noscript>
         <form id="contactForm" hidden>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="field-pair"><label>稱呼（必填）<input id="name" name="name" autocomplete="name" required></label><label>電子郵件（必填）<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label></div>
           <div class="field-pair">
             <label>想了解的方案<select id="plan" name="plan"><option>尚未確定</option><option>先聊 15 分鐘（免費）</option><option>試做二選一 NT$4,900</option><option>內容試做 NT$4,900</option><option>LINE 自動回覆試做 NT$4,900</option><option>兩個試做 NT$7,900</option><option>固定做法 NT$12,900 起</option><option>資料隨問隨找 NT$24,900 起</option></select></label>
@@ -161,9 +162,9 @@
             <div class="field-pair"><label>職業／店名<input name="company" autocomplete="organization"></label>
             <label>預算範圍<select name="budget"><option value="">尚未確定</option><option>NT$4,900 試做</option><option>NT$7,900 兩個一起</option><option>NT$12,900 起</option><option>NT$24,900 起</option></select></label></div>
           </details>
-          <button class="button" type="submit">產生郵件草稿</button><p class="note">先預覽內容，再選擇用郵件軟體開啟或複製自行寄出。</p>
+          <button class="button" type="submit" id="submitBtn">直接送出</button><p class="note" id="formStatus" role="status">填完按送出，會直接寄到智研信箱，通常一個工作天內回覆。</p>
         </form>
-        <div class="draft-result" id="draftResult" hidden><p role="status">草稿已備妥。請確認內容，再寄至 <span id="draftRecipient"></span>。</p><label>草稿內容<textarea id="draftText" rows="5" readonly></textarea></label><div class="draft-actions"><a class="button" id="openDraft" href="mailto:l62665348@gmail.com">用郵件軟體開啟</a><button type="button" class="text-action" id="copyDraft">複製草稿</button></div><span role="status" id="copyStatus"></span></div>
+        <div class="draft-result" id="draftResult" hidden><p role="status">送出遇到問題。可以複製內容，或用郵件軟體寄至 <span id="draftRecipient"></span>。</p><label>草稿內容<textarea id="draftText" rows="5" readonly></textarea></label><div class="draft-actions"><a class="button" id="openDraft" href="mailto:l62665348@proton.me">用郵件軟體開啟</a><button type="button" class="text-action" id="copyDraft">複製草稿</button></div><span role="status" id="copyStatus"></span></div>
       </div>
     </div></section>
   </main>
