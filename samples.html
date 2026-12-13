@@ -16,16 +16,121 @@
   <link rel="stylesheet" href="./assets/site-48c8d552ccc8e6f1.css">
   <style>
     .sample-note{border:1px solid var(--rust);color:var(--rust);display:inline-block;padding:.15rem .6rem;font-size:.83rem;font-weight:680;letter-spacing:.06em}
-    .sample-table{width:100%;border-collapse:collapse;margin-top:1.2rem;font-size:.95rem}
-    .sample-table th,.sample-table td{border-top:1px solid var(--line);padding:.65rem .8rem;text-align:left;vertical-align:top}
-    .sample-table th{color:var(--muted);font-size:.83rem;letter-spacing:.06em}
-    .sample-box{border:1px solid var(--line);background:var(--surface);padding:1.4rem;margin-top:1.2rem}
-    .sample-box h3{margin-bottom:.7rem}
-    .sample-box p{color:var(--body);margin-top:.6rem}
-    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:1.2rem}
-    .menu-grid div{background:var(--surface);padding:1.1rem .6rem;text-align:center;font-weight:680}
-    .menu-grid small{display:block;color:var(--muted);font-weight:400;margin-top:.3rem}
-    @media(max-width:640px){.menu-grid{grid-template-columns:repeat(2,1fr)}.sample-table{font-size:.88rem}}
+    .samples-hero{padding-block:clamp(2.4rem,5vw,4.2rem) 1.6rem}
+    .samples-hero h1{font-size:clamp(2.3rem,4.6vw,4rem);font-weight:900;letter-spacing:-.04em;line-height:1.25}
+    .samples-hero h1 em{font-style:normal;color:var(--accent)}
+    .samples-shell{display:grid;grid-template-columns:15.5rem minmax(0,1fr);gap:clamp(1.4rem,3.5vw,3rem);align-items:start;padding-bottom:clamp(3rem,6vw,5rem)}
+    .side-tabs{position:sticky;top:6rem;border-top:3px solid var(--ink)}
+    .side-tabs p{font-family:ui-monospace,monospace;font-size:.8rem;color:var(--muted);letter-spacing:.05em;padding:.7rem 0 .4rem}
+    .side-tab{display:flex;gap:.7rem;align-items:baseline;width:100%;text-align:left;padding:.95rem .4rem;border-bottom:1px solid var(--line);font-weight:700;font-size:1.02rem;color:var(--body);min-height:44px}
+    .side-tab small{display:block;font-weight:450;font-size:.83rem;color:var(--muted);margin-top:.15rem}
+    .side-tab .no{font-family:ui-monospace,monospace;font-size:.83rem;color:var(--rust);font-weight:700}
+    .side-tab[aria-selected="true"]{color:var(--ink);background:var(--surface);box-shadow:inset 4px 0 0 var(--rust)}
+    .side-tab:hover{color:var(--accent)}
+    .panel-head{border-top:3px solid var(--ink);padding-top:1rem;margin-bottom:1.6rem;display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap}
+    .panel-head h2{font-size:clamp(1.7rem,3vw,2.5rem)}
+    .panel-head>p{color:var(--body);max-width:22rem}
+    .mock-label{font-family:ui-monospace,monospace;font-size:.78rem;letter-spacing:.06em;color:var(--muted);margin-bottom:.55rem}
+    /* 題目卡片 */
+    .topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+    .topic-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);padding:.95rem 1rem;box-shadow:4px 4px 0 var(--tint)}
+    .topic-card:nth-child(3n){border-top-color:var(--rust)}
+    .topic-card h3{font-size:1rem;line-height:1.55}
+    .topic-card p{color:var(--muted);font-size:.86rem;margin-top:.45rem}
+    .tag{display:inline-block;border:1px solid var(--edge);border-radius:99px;padding:.02rem .55rem;font-size:.76rem;font-weight:650;color:var(--accent);margin-top:.55rem}
+    .two-col{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:clamp(1.2rem,3vw,2.4rem);align-items:start}
+    /* FB 貼文卡片 */
+    .fb-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:6px 6px 0 var(--tint)}
+    .fb-head{display:flex;gap:.7rem;align-items:center;padding:.9rem 1rem .4rem}
+    .avatar{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--deep);color:var(--deep-text);display:grid;place-items:center;font-weight:800;flex:none}
+    .fb-head strong{display:block;line-height:1.35}
+    .fb-head small{color:var(--muted)}
+    .fb-body{padding:.4rem 1rem 1rem;color:var(--body)}
+    .fb-body p{margin-top:.55rem}
+    .fb-art{background:linear-gradient(160deg,#2b5945,#1d3d2f);color:#F6F7F5;padding:1.6rem 1.2rem;position:relative;overflow:hidden}
+    .fb-art::after{content:"";position:absolute;right:-2.2rem;bottom:-3.2rem;width:9rem;height:9rem;border:2px solid #ffffff33;border-radius:50%}
+    .fb-art .big{font-family:var(--serif);font-size:1.7rem;font-weight:700;line-height:1.4}
+    .fb-art small{display:block;margin-top:.5rem;color:#d8e2da;letter-spacing:.08em}
+    .fb-foot{display:flex;gap:1.4rem;padding:.7rem 1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;font-weight:620}
+    /* 私訊泡泡 */
+    .dm-strip{margin-top:1.8rem;background:var(--tint);border:1px solid var(--line);padding:1.2rem}
+    .dm-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .bubble{max-width:92%;padding:.7rem .95rem;border-radius:16px;line-height:1.65;font-size:.95rem}
+    .bubble.q{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+    .bubble.a{background:var(--deep);color:var(--deep-text);border-bottom-right-radius:4px;margin-left:auto;margin-top:.6rem}
+    .bubble small{display:block;font-size:.76rem;opacity:.75;margin-bottom:.2rem;font-weight:700;letter-spacing:.05em}
+    /* 手機 */
+    .phone{width:min(21.5rem,100%);margin-inline:auto;background:#101613;border-radius:2.2rem;padding:.65rem;box-shadow:8px 8px 0 var(--tint)}
+    .phone-screen{background:#8fa8c8;border-radius:1.7rem;overflow:hidden;display:flex;flex-direction:column}
+    .phone-top{background:#2b5945;color:#F6F7F5;padding:.85rem 1.1rem;display:flex;align-items:center;gap:.65rem}
+    .phone-top .avatar{width:2.2rem;height:2.2rem;background:#F6F7F5;color:#2b5945;font-size:.9rem}
+    .phone-top strong{display:block;line-height:1.3}
+    .phone-top small{color:#d8e2da}
+    .chat-area{padding:1rem .85rem;display:flex;flex-direction:column;gap:.65rem;background:linear-gradient(180deg,#93aacc,#a8bcd6)}
+    .chat-area .bubble{font-size:.9rem;box-shadow:0 1px 2px #0002}
+    .chat-area .bubble.q{background:#fff;color:#17211b;border:0}
+    .chat-area .bubble.a{background:#a8e063;color:#17211b}
+    .chat-time{text-align:center;font-size:.74rem;color:#33475e;font-weight:650}
+    .rich-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#c9d1ca;border-top:1px solid #c9d1ca}
+    .rich-menu div{background:#F6F7F5;padding:.85rem .3rem;text-align:center;font-weight:720;font-size:.92rem;color:#17211b}
+    .rich-menu small{display:block;color:#5d6a61;font-weight:450;font-size:.74rem;margin-top:.15rem}
+    .rich-menu .hot{background:#b23a2e;color:#fff}
+    .rich-menu .hot small{color:#f3d5d0}
+    /* 10 題表 */
+    .qa-list{display:grid;gap:.65rem}
+    .qa{background:var(--surface);border:1px solid var(--line);padding:.8rem 1rem}
+    .qa strong{color:var(--accent)}
+    .qa p{color:var(--body);margin-top:.25rem;font-size:.95rem}
+    .qa .no{font-family:ui-monospace,monospace;color:var(--rust);font-size:.8rem;font-weight:700;margin-right:.5rem}
+    .note-box{border:1.5px dashed var(--rust);padding:1.1rem 1.2rem;margin-top:1.4rem;background:var(--surface)}
+    .note-box h3{color:var(--rust);margin-bottom:.4rem}
+    .note-box p{color:var(--body)}
+    /* 一頁紙 */
+    .paper{position:relative;background:var(--folio);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--tint);padding:clamp(1.4rem,3vw,2.4rem)}
+    .paper-head{border-bottom:3px double var(--ink);padding-bottom:.9rem;margin-bottom:1.1rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+    .paper-head h3{font-family:var(--serif);font-size:1.5rem;letter-spacing:.06em}
+    .paper-head span{font-family:ui-monospace,monospace;font-size:.8rem;color:var(--muted)}
+    .paper-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem}
+    .paper-item{border-top:1px solid var(--line);padding-top:.7rem}
+    .paper-item h4{margin:0 0 .3rem;color:var(--accent);font-size:.95rem;letter-spacing:.05em}
+    .paper-item p{color:var(--body);font-size:.96rem}
+    .check-line{display:flex;gap:.6rem;align-items:flex-start;margin-top:.35rem;color:var(--body);font-size:.95rem}
+    .check-line i{flex:none;width:1.05rem;height:1.05rem;border:1.5px solid var(--accent);border-radius:2px;margin-top:.28rem;position:relative}
+    .check-line i::after{content:"✓";position:absolute;inset:-.32rem 0 0 .08rem;color:var(--rust);font-weight:900;font-size:1rem}
+    .paper-stamp{position:absolute;right:1.2rem;bottom:1.2rem;width:5.2rem;height:5.2rem;border:2.5px solid var(--rust);border-radius:50%;color:var(--rust);display:grid;place-items:center;text-align:center;font-weight:850;line-height:1.3;transform:rotate(-9deg);background:color-mix(in srgb,var(--surface) 85%,transparent);font-size:.92rem}
+    .paper-foot{margin-top:1.4rem;padding-top:.9rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;max-width:78%}
+    /* 證據 */
+    .evidence-hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center;background:var(--deep);color:var(--deep-text);padding:clamp(1.4rem,3vw,2.4rem)}
+    .evidence-num{font-family:var(--serif);font-size:clamp(3rem,6vw,4.6rem);font-weight:800;line-height:1.1}
+    .evidence-num small{display:block;font-size:.95rem;font-family:system-ui,sans-serif;font-weight:650;color:var(--deep-detail);letter-spacing:.08em;margin-top:.4rem}
+    .evidence-hero p{color:var(--deep-muted)}
+    .books{display:flex;gap:.45rem;align-items:flex-end;margin-top:1.6rem}
+    .book{flex:1;background:var(--deep);color:var(--deep-text);writing-mode:vertical-rl;padding:1rem .45rem;font-family:var(--serif);letter-spacing:.22em;font-size:.92rem;min-height:9.5rem;border-top:5px solid var(--rust)}
+    .book:nth-child(2n){background:#3d6b55;min-height:11rem}
+    .book:nth-child(3n){background:#22493a;min-height:8.6rem}
+    .book:nth-child(4n){border-top-color:#d8a24a}
+    .source-card{margin-top:1.6rem;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);padding:1.2rem 1.3rem;box-shadow:5px 5px 0 var(--tint)}
+    .source-card h3{margin-bottom:.5rem}
+    .source-card p{color:var(--body)}
+    .source-card .cite{margin-top:.8rem;padding-top:.7rem;border-top:1px dashed var(--line);font-family:ui-monospace,monospace;font-size:.83rem;color:var(--muted)}
+    @media(max-width:60rem){
+      .two-col{grid-template-columns:minmax(0,1fr)}
+      .phone{margin-inline:0}
+    }
+    @media(max-width:48rem){
+      .samples-shell{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+      .side-tabs{position:static;border-top:0}
+      .side-tabs p{display:none}
+      .side-tabs nav{display:flex;overflow-x:auto;gap:.4rem;padding-bottom:.3rem;-webkit-overflow-scrolling:touch}
+      .side-tab{flex:none;width:auto;border:1px solid var(--line);border-radius:99px;padding:.55rem 1rem;background:var(--surface)}
+      .side-tab small{display:none}
+      .side-tab[aria-selected="true"]{box-shadow:inset 0 -3px 0 var(--rust);border-color:var(--ink)}
+      .topic-grid,.dm-row,.paper-grid{grid-template-columns:minmax(0,1fr)}
+      .evidence-hero{grid-template-columns:minmax(0,1fr)}
+      .paper-foot{max-width:100%}
+      .books{overflow-x:auto}
+      .book{flex:none;width:2.6rem}
+    }
   </style>
 </head>
 <body>
@@ -45,93 +150,163 @@
     </div>
   </header>
   <main id="main">
-    <section class="wrap hero">
-      <div class="hero-copy">
-        <p class="kicker">/樣品　先看會拿到什麼</p>
-        <h1>不用先相信，<br><em>先看樣品。</em></h1>
-        <p class="lead">下面全部是示範資料：一家假想的早餐店、一家假想的美髮店。不是客戶案例，是讓你看清楚試做交到手上長什麼樣子。你的版本會換成你的店、你的話。</p>
-        <p><span class="sample-note">範例・示範資料</span></p>
-      </div>
+    <section class="wrap samples-hero">
+      <p class="kicker">/樣品　先看會拿到什麼</p>
+      <h1>不用先相信，<em>先看樣品。</em></h1>
+      <p class="lead">左邊點一項，右邊就換一項。下面全部是示範資料：一家假想的早餐店、一家假想的美髮店。不是客戶案例，是讓你看清楚試做交到手上長什麼樣子。你的版本會換成你的店、你的話。</p>
+      <p style="margin-top:1rem"><span class="sample-note">範例・示範資料</span></p>
     </section>
 
-    <section class="section"><div class="wrap">
-      <div class="section-heading"><div><p class="kicker">/樣品一　內容試做</p><h2>題目先想好，<br>草稿改兩個字就能發。</h2></div><p>範例店家：巷口早餐店。試做給 30 個題目，這裡節錄 10 個。</p></div>
-      <table class="sample-table">
-        <tr><th>題目</th><th>客人為什麼想看</th><th>發哪裡</th></tr>
-        <tr><td>凌晨四點，豆漿還沒煮好，排隊的人先到了</td><td>看到老闆的用心</td><td>FB</td></tr>
-        <tr><td>蛋餅要脆還是要軟？我們家的做法被客人吵了十年</td><td>留言表態</td><td>FB／IG</td></tr>
-        <tr><td>下雨天外送慢，先跟你說聲不好意思</td><td>體諒、信任</td><td>FB</td></tr>
-        <tr><td>新來的工讀生第一天，煎壞了 12 顆蛋</td><td>好笑、有人味</td><td>IG</td></tr>
-        <tr><td>蘿蔔糕為什麼要等八分鐘？因為現煎</td><td>解釋等待</td><td>FB／IG</td></tr>
-        <tr><td>週一到週五，學生出示學生證豆漿半價</td><td>優惠資訊</td><td>IG</td></tr>
-        <tr><td>老客人固定點的「老樣子」，到底是什麼</td><td>好奇、共鳴</td><td>FB</td></tr>
-        <tr><td>明天公休，老闆要帶小孩去看牙醫</td><td>公告不冰冷</td><td>FB／IG</td></tr>
-        <tr><td>辣椒醬是自己炒的，辣到鄰居來抗議</td><td>招牌記憶點</td><td>IG</td></tr>
-        <tr><td>開店三年，第一次有人一次訂 50 份</td><td>里程碑</td><td>FB</td></tr>
-      </table>
-      <div class="sample-box">
-        <h3>FB 草稿範例</h3>
-        <p>凌晨四點，天還沒亮，豆漿還在鍋裡滾，門口已經有人在等了。</p>
-        <p>是隔壁修車廠的阿伯，每天第一個到，固定一杯熱豆漿配蛋餅。他說年紀大了睡不著，來這裡坐著看天亮。</p>
-        <p>我們開店三年，客人變朋友，是這份工作最划算的地方。</p>
-        <p>明天一樣四點半開門，豆漿一樣熱的。</p>
-      </div>
-      <div class="sample-box">
-        <h3>私訊回覆範本（節錄 2 則）</h3>
-        <p><strong>客人問：可以先訂再來拿嗎？</strong><br>可以喔，私訊告訴我餐點和大概幾點到，我先幫你留，到了報名字就好。尖峰時間可能等五分鐘，先跟你說一聲。</p>
-        <p><strong>客人問：有外送嗎？</strong><br>附近三條街內滿 200 元可以送，太遠的話怕餐點涼掉不好吃。你的地址在哪？我幫你看送不送得到。</p>
-      </div>
-    </div></section>
+    <div class="wrap samples-shell">
+      <aside class="side-tabs">
+        <p>樣品目錄　/01–/04</p>
+        <nav role="tablist" aria-label="樣品分類" aria-orientation="vertical">
+          <button class="side-tab" role="tab" id="tab-content" aria-controls="panel-content" aria-selected="true" data-panel="panel-content"><span class="no">/01</span><span>內容試做樣品<small>題目表・FB 草稿・私訊範本</small></span></button>
+          <button class="side-tab" role="tab" id="tab-line" aria-controls="panel-line" aria-selected="false" tabindex="-1" data-panel="panel-line"><span class="no">/02</span><span>LINE 自動回覆樣品<small>手機畫面・10 題・圖文選單</small></span></button>
+          <button class="side-tab" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1" data-panel="panel-check"><span class="no">/03</span><span>檢查清單<small>開工前一頁紙</small></span></button>
+          <button class="side-tab" role="tab" id="tab-evidence" aria-controls="panel-evidence" aria-selected="false" tabindex="-1" data-panel="panel-evidence"><span class="no">/04</span><span>查證證據<small>附出處，公開可查</small></span></button>
+        </nav>
+      </aside>
 
-    <section class="section"><div class="wrap">
-      <div class="section-heading"><div><p class="kicker">/樣品二　LINE 自動回覆</p><h2>常被問的 10 題，<br>照你的規則回。</h2></div><p>範例店家：社區美髮店。答案用店家自己的話，客人半夜問也回。</p></div>
-      <table class="sample-table">
-        <tr><th>客人問</th><th>自動回覆（範例）</th></tr>
-        <tr><td>營業時間？</td><td>我們週二到週日 10:00–20:00，週一公休。最後預約 19:00。</td></tr>
-        <tr><td>剪髮多少錢？</td><td>剪髮 500 元含洗頭。學生出示學生證 400 元。</td></tr>
-        <tr><td>染髮價格？</td><td>短髮 1,800 起，長髮 2,500 起，實際看髮量，現場評估不另收費。</td></tr>
-        <tr><td>怎麼預約？</td><td>點下方選單「預約」選時間，或直接回我日期和想做的項目。</td></tr>
-        <tr><td>可以指定設計師嗎？</td><td>可以，預約時告訴我名字就好，不加價。</td></tr>
-        <tr><td>地址在哪？</td><td>中正路 128 號，捷運站 2 號出口走路三分鐘，門口可停機車。</td></tr>
-        <tr><td>要付訂金嗎？</td><td>一般預約不用。燙染超過三小時的項目，會先收 500 元訂金。</td></tr>
-        <tr><td>臨時有事怎麼辦？</td><td>提前一天跟我們說就好，改期不收費。當天取消的話下次預約會先收訂金。</td></tr>
-        <tr><td>有賣洗髮精嗎？</td><td>有店內用的同款，櫃檯可以買，價格跟官網一樣。</td></tr>
-        <tr><td>寵物可以帶來嗎？</td><td>小型犬可以，放在提籃裡就好。大型犬怕嚇到客人，先跟我們商量。</td></tr>
-      </table>
-      <div class="menu-grid" aria-label="圖文選單示意">
-        <div>預約<small>選日期時間</small></div>
-        <div>價目表<small>剪燙染護</small></div>
-        <div>營業時間<small>週一公休</small></div>
-        <div>地址交通<small>怎麼來</small></div>
-        <div>作品照片<small>近期髮型</small></div>
-        <div>找真人<small>老闆親自回</small></div>
-      </div>
-      <div class="sample-box">
-        <h3>答不出來的時候</h3>
-        <p>客人問到 10 題以外的事，自動回覆不會亂答。它會回「這個我先幫你問老闆，稍等一下」，同時通知你，你接著回就好。想自己回所有訊息，一鍵關掉自動回覆，帳號和好友名單都是你的。</p>
-      </div>
-    </div></section>
+      <div>
+        <section role="tabpanel" id="panel-content" aria-labelledby="tab-content" tabindex="0">
+          <div class="panel-head"><div><p class="kicker">/01　內容試做</p><h2>題目先想好，草稿改兩個字就能發。</h2></div><p>範例店家：巷口早餐店。試做給 30 個題目，這裡節錄 10 個。</p></div>
+          <div class="two-col">
+            <div>
+              <p class="mock-label">題目表節錄（範例）</p>
+              <div class="topic-grid">
+                <article class="topic-card"><h3>凌晨四點，豆漿還沒煮好，排隊的人先到了</h3><p>客人為什麼想看：看到老闆的用心</p><span class="tag">FB</span></article>
+                <article class="topic-card"><h3>蛋餅要脆還是要軟？我們家的做法被客人吵了十年</h3><p>客人為什麼想看：留言表態</p><span class="tag">FB／IG</span></article>
+                <article class="topic-card"><h3>下雨天外送慢，先跟你說聲不好意思</h3><p>客人為什麼想看：體諒、信任</p><span class="tag">FB</span></article>
+                <article class="topic-card"><h3>新來的工讀生第一天，煎壞了 12 顆蛋</h3><p>客人為什麼想看：好笑、有人味</p><span class="tag">IG</span></article>
+                <article class="topic-card"><h3>蘿蔔糕為什麼要等八分鐘？因為現煎</h3><p>客人為什麼想看：解釋等待</p><span class="tag">FB／IG</span></article>
+                <article class="topic-card"><h3>週一到週五，學生出示學生證豆漿半價</h3><p>客人為什麼想看：優惠資訊</p><span class="tag">IG</span></article>
+                <article class="topic-card"><h3>老客人固定點的「老樣子」，到底是什麼</h3><p>客人為什麼想看：好奇、共鳴</p><span class="tag">FB</span></article>
+                <article class="topic-card"><h3>明天公休，老闆要帶小孩去看牙醫</h3><p>客人為什麼想看：公告不冰冷</p><span class="tag">FB／IG</span></article>
+                <article class="topic-card"><h3>辣椒醬是自己炒的，辣到鄰居來抗議</h3><p>客人為什麼想看：招牌記憶點</p><span class="tag">IG</span></article>
+                <article class="topic-card"><h3>開店三年，第一次有人一次訂 50 份</h3><p>客人為什麼想看：里程碑</p><span class="tag">FB</span></article>
+              </div>
+            </div>
+            <div>
+              <p class="mock-label">FB 草稿長這樣（範例）</p>
+              <article class="fb-card" aria-label="FB 貼文草稿範例">
+                <div class="fb-head"><span class="avatar" aria-hidden="true">巷</span><div><strong>巷口早餐店</strong><small>範例・示範資料</small></div></div>
+                <div class="fb-body">
+                  <p>凌晨四點，天還沒亮，豆漿還在鍋裡滾，門口已經有人在等了。</p>
+                  <p>是隔壁修車廠的阿伯，每天第一個到，固定一杯熱豆漿配蛋餅。他說年紀大了睡不著，來這裡坐著看天亮。</p>
+                  <p>我們開店三年，客人變朋友，是這份工作最划算的地方。</p>
+                  <p>明天一樣四點半開門，豆漿一樣熱的。</p>
+                </div>
+                <div class="fb-art" aria-hidden="true"><p class="big">四點半開門<br>豆漿一樣熱的</p><small>巷口早餐店・範例</small></div>
+                <div class="fb-foot" aria-hidden="true"><span>讚</span><span>留言</span><span>分享</span></div>
+              </article>
+            </div>
+          </div>
+          <div class="dm-strip">
+            <p class="mock-label">私訊回覆範本節錄 2 則（範例）</p>
+            <div class="dm-row">
+              <div>
+                <p class="bubble q"><small>客人問</small>可以先訂再來拿嗎？</p>
+                <p class="bubble a"><small>你這樣回</small>可以喔，私訊告訴我餐點和大概幾點到，我先幫你留，到了報名字就好。尖峰時間可能等五分鐘，先跟你說一聲。</p>
+              </div>
+              <div>
+                <p class="bubble q"><small>客人問</small>有外送嗎？</p>
+                <p class="bubble a"><small>你這樣回</small>附近三條街內滿 200 元可以送，太遠的話怕餐點涼掉不好吃。你的地址在哪？我幫你看送不送得到。</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-    <section class="section"><div class="wrap">
-      <div class="section-heading"><div><p class="kicker">/樣品三　檢查清單</p><h2>開工前一頁紙，<br>長這樣。</h2></div><p>範例：LINE 自動回覆試做。簽之前逐項看，不懂就問。</p></div>
-      <div class="sample-box">
-        <h3>一頁紙範例</h3>
-        <p><strong>含什麼：</strong>官方帳號開通協助、10 題自動回覆、圖文選單、答不出來轉真人通知、緊急開關、7 天上線。</p>
-        <p><strong>不含什麼：</strong>群發推播、代跑個人帳號、保證成交或收入。</p>
-        <p><strong>你提供什麼：</strong>10 題的正確答案（營業時間、價格、地址等）、店家照片 3 張。</p>
-        <p><strong>怎麼檢查：</strong>我們一起用客人真實問法逐題測，10 題答對、轉真人通知有到，算通過。</p>
-        <p><strong>變更怎麼算：</strong>10 題內改答案免費；加題目或新功能，先報價你同意再做。</p>
-        <p><strong>停止條件：</strong>說好的沒做到，訂金 NT$1,000 全退。交齊後 7 個工作天沒回覆，視同檢查通過。</p>
-      </div>
-    </div></section>
+        <section role="tabpanel" id="panel-line" aria-labelledby="tab-line" tabindex="0" hidden>
+          <div class="panel-head"><div><p class="kicker">/02　LINE 自動回覆</p><h2>常被問的 10 題，照你的規則回。</h2></div><p>範例店家：社區美髮店。答案用店家自己的話，客人半夜問也回。</p></div>
+          <div class="two-col">
+            <div>
+              <p class="mock-label">客人手機上看到的畫面（範例）</p>
+              <div class="phone" aria-label="LINE 聊天畫面範例">
+                <div class="phone-screen">
+                  <div class="phone-top"><span class="avatar" aria-hidden="true">髮</span><div><strong>社區美髮店</strong><small>官方帳號・範例</small></div></div>
+                  <div class="chat-area">
+                    <p class="chat-time">晚上 11:42</p>
+                    <p class="bubble q">請問明天有營業嗎？剪髮多少錢？</p>
+                    <p class="bubble a">有喔，我們週二到週日 10:00–20:00，週一公休。剪髮 500 元含洗頭，學生出示學生證 400 元。</p>
+                    <p class="bubble q">可以指定設計師嗎？</p>
+                    <p class="bubble a">可以，預約時告訴我名字就好，不加價。點下方「預約」選時間，或直接回我日期。</p>
+                    <p class="bubble q">我頭髮很毛躁，適合燙什麼？</p>
+                    <p class="bubble a">這個我先幫你問老闆，稍等一下，他會親自回你。</p>
+                  </div>
+                  <div class="rich-menu" aria-label="圖文選單示意">
+                    <div class="hot">預約<small>選日期時間</small></div>
+                    <div>價目表<small>剪燙染護</small></div>
+                    <div>營業時間<small>週一公休</small></div>
+                    <div>地址交通<small>怎麼來</small></div>
+                    <div>作品照片<small>近期髮型</small></div>
+                    <div>找真人<small>老闆親自回</small></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p class="mock-label">10 題問答（範例，答案換成你的）</p>
+              <div class="qa-list">
+                <article class="qa"><strong><span class="no">01</span>營業時間？</strong><p>我們週二到週日 10:00–20:00，週一公休。最後預約 19:00。</p></article>
+                <article class="qa"><strong><span class="no">02</span>剪髮多少錢？</strong><p>剪髮 500 元含洗頭。學生出示學生證 400 元。</p></article>
+                <article class="qa"><strong><span class="no">03</span>染髮價格？</strong><p>短髮 1,800 起，長髮 2,500 起，實際看髮量，現場評估不另收費。</p></article>
+                <article class="qa"><strong><span class="no">04</span>怎麼預約？</strong><p>點下方選單「預約」選時間，或直接回我日期和想做的項目。</p></article>
+                <article class="qa"><strong><span class="no">05</span>可以指定設計師嗎？</strong><p>可以，預約時告訴我名字就好，不加價。</p></article>
+                <article class="qa"><strong><span class="no">06</span>地址在哪？</strong><p>中正路 128 號，捷運站 2 號出口走路三分鐘，門口可停機車。</p></article>
+                <article class="qa"><strong><span class="no">07</span>要付訂金嗎？</strong><p>一般預約不用。燙染超過三小時的項目，會先收 500 元訂金。</p></article>
+                <article class="qa"><strong><span class="no">08</span>臨時有事怎麼辦？</strong><p>提前一天跟我們說就好，改期不收費。當天取消的話下次預約會先收訂金。</p></article>
+                <article class="qa"><strong><span class="no">09</span>有賣洗髮精嗎？</strong><p>有店內用的同款，櫃檯可以買，價格跟官網一樣。</p></article>
+                <article class="qa"><strong><span class="no">10</span>寵物可以帶來嗎？</strong><p>小型犬可以，放在提籃裡就好。大型犬怕嚇到客人，先跟我們商量。</p></article>
+              </div>
+              <div class="note-box">
+                <h3>答不出來的時候</h3>
+                <p>客人問到 10 題以外的事，自動回覆不會亂答。它會回「這個我先幫你問老闆，稍等一下」，同時通知你，你接著回就好。想自己回所有訊息，一鍵關掉自動回覆，帳號和好友名單都是你的。</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-    <section class="section"><div class="wrap">
-      <div class="section-heading"><div><p class="kicker">/證據　查證附出處</p><h2>做過的東西，<br>公開放著給你查。</h2></div><p>查證類工作會把出處一起給你，你可以自己對，不用只聽我說。</p></div>
-      <div class="sample-box">
-        <h3>5,458 條</h3>
-        <p>法律研究資料夾收錄 22 部法規、5,458 條條文，公開可查。查證內容附出處供你核對，不構成法律意見。</p>
+        <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" tabindex="0" hidden>
+          <div class="panel-head"><div><p class="kicker">/03　檢查清單</p><h2>開工前一頁紙，長這樣。</h2></div><p>範例：LINE 自動回覆試做。簽之前逐項看，不懂就問。</p></div>
+          <div class="paper" aria-label="一頁紙範例">
+            <div class="paper-head"><h3>試做一頁紙</h3><span>範例・示範資料</span></div>
+            <div class="paper-grid">
+              <div class="paper-item"><h4>含什麼</h4>
+                <p class="check-line"><i aria-hidden="true"></i>官方帳號開通協助</p>
+                <p class="check-line"><i aria-hidden="true"></i>10 題自動回覆，答案用你的話</p>
+                <p class="check-line"><i aria-hidden="true"></i>圖文選單六格</p>
+                <p class="check-line"><i aria-hidden="true"></i>答不出來轉真人通知</p>
+                <p class="check-line"><i aria-hidden="true"></i>緊急開關，7 天上線</p>
+              </div>
+              <div class="paper-item"><h4>不含什麼</h4><p>群發推播、代跑個人帳號、保證成交或收入。我們用官方帳號、官方允許的方式。</p></div>
+              <div class="paper-item"><h4>你提供什麼</h4><p>10 題的正確答案（營業時間、價格、地址等）、店家照片 3 張。給不出來的題目，我們一起想，不硬編。</p></div>
+              <div class="paper-item"><h4>怎麼檢查</h4><p>一起用客人真實問法逐題測：10 題答對、轉真人通知有到，算通過。交齊後 7 個工作天沒回覆，視同檢查通過。</p></div>
+              <div class="paper-item"><h4>變更怎麼算</h4><p>10 題內改答案免費；加題目或新功能，先報價、你同意再做，不偷偷加錢。</p></div>
+              <div class="paper-item"><h4>停止條件</h4><p>說好的沒做到，訂金 NT$1,000 全退。試做 NT$4,900，檢查沒問題再付尾款 NT$3,900。</p></div>
+            </div>
+            <p class="paper-foot">這一頁看懂了才開工。看不懂的地方，先聊 15 分鐘時直接問我。</p>
+            <p class="paper-stamp" aria-hidden="true">逐項<br>檢查</p>
+          </div>
+        </section>
+
+        <section role="tabpanel" id="panel-evidence" aria-labelledby="tab-evidence" tabindex="0" hidden>
+          <div class="panel-head"><div><p class="kicker">/04　查證證據</p><h2>做過的東西，公開放著給你查。</h2></div><p>查證類工作會把出處一起給你，你可以自己對，不用只聽我說。</p></div>
+          <div class="evidence-hero">
+            <p class="evidence-num">5,458<small>條條文・22 部法規</small></p>
+            <p>法律研究資料夾收錄 22 部法規、5,458 條條文，公開可查。查證內容附出處供你核對，不構成法律意見。</p>
+          </div>
+          <div class="books" aria-hidden="true">
+            <span class="book">民法</span><span class="book">刑法</span><span class="book">勞動基準法</span><span class="book">消費者保護法</span><span class="book">個人資料保護法</span><span class="book">公司法</span><span class="book">稅捐稽徵法</span><span class="book">其他 15 部</span>
+          </div>
+          <article class="source-card">
+            <h3>查證結果長這樣（範例）</h3>
+            <p>你問一個問題，我給你答案，也給你出處：第幾條、原文怎麼寫、什麼情況不適用。你可以自己點開對，不用只信我一句話。查不到的，我會直說查不到，不編。</p>
+            <p class="cite">出處：法規名稱・條號・原文節錄，逐項附上（範例格式）</p>
+          </article>
+        </section>
       </div>
-    </div></section>
+    </div>
 
     <section class="section contact"><div class="wrap">
       <p class="kicker">/下一步</p>
@@ -142,5 +317,34 @@
     </div></section>
   </main>
   <footer><div class="wrap footer-inner"><div><strong>智研工作室</strong><span lang="en">Zhiyan Studio · © 2026</span></div><nav aria-label="頁尾導覽"><a href="./index.html#services">兩個試做</a><a href="./samples.html">樣品</a><a href="./index.html#pricing">價格</a><a href="./index.html#contact">聯絡智研</a></nav><small>本頁全部為示範資料。自動回覆答不出來會轉真人。查證內容附出處供你核對，不構成法律意見。</small></div></footer>
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.side-tab'));
+      function activate(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.dataset.panel).hidden = !on;
+        });
+        if (history.replaceState) history.replaceState(null, '', '#' + tab.dataset.panel.replace('panel-', ''));
+        if (focus) tab.focus();
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { activate(tab, false); });
+        tab.addEventListener('keydown', function (e) {
+          var j = null;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+          if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+          if (e.key === 'Home') j = 0;
+          if (e.key === 'End') j = tabs.length - 1;
+          if (j !== null) { e.preventDefault(); activate(tabs[j], true); }
+        });
+      });
+      var want = (location.hash || '').slice(1);
+      var start = tabs.filter(function (t) { return t.dataset.panel === 'panel-' + want; })[0];
+      if (start) activate(start, false);
+    })();
+  </script>
 </body>
 </html>
