@@ -109,7 +109,7 @@ def render(data):
     return f'''      <section class="project-evidence" aria-labelledby="evidence-title">
         <h3 id="evidence-title">公開工程數據</h3>
         <ul class="evidence-list">
-          <li><strong>{laws['articles']:,} 條</strong><span>法律研究資料夾收錄 {laws['laws']} 部法規，各取最新收錄版本，排除空白與標記刪除的條次。</span><a href="{law}">核對法規快照</a></li>
+          <li><strong>{laws['articles']:,} 條</strong><span>法律資料夾有 {laws['laws']} 部法規，用最新版本，空白和刪掉的條次不算。</span><a href="{law}">核對法規快照</a></li>
         </ul>
         <p>來源版本日期：法律 {laws['commit_date']}。<a href="./{SNAPSHOT_PATH.as_posix()}">下載數據</a> · <a href="{OWNER}/zhiyan-studio/actions/workflows/sync-evidence.yml">查看同步紀錄</a></p>
       </section>'''
