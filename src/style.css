@@ -268,3 +268,9 @@ footer small { color: var(--muted); grid-column: 1/-1; }
 .deliver-grid article, .service-entries article { border-top: 2px solid var(--ink); }
 .price { color: var(--ink); font-family: system-ui, sans-serif; font-weight: 850; }
 .chat-open span { color: var(--rust); }
+.hero-photo { grid-column: 1 / -1; margin: 0; }
+.hero-photo img { display: block; width: 100%; height: clamp(16rem, 34vw, 28rem); object-fit: cover; object-position: 72% 50%; border: 1px solid var(--ink); box-shadow: 6px 6px 0 var(--tint); background: var(--surface); }
+.hero-photo figcaption { margin-top: .65rem; color: var(--muted, inherit); font-size: .85rem; letter-spacing: .04em; }
+@media (max-width: 45rem) {
+  .hero-photo img { height: clamp(13rem, 62vw, 20rem); object-position: 78% 50%; }
+}
