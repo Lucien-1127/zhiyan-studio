@@ -2,8 +2,6 @@
 
 客製 AI 工作流與知識庫服務網站。GitHub Pages 從 `main` 分支的根目錄發布至 [lucien126.com](https://lucien126.com/)。
 
-市場報價、前端、技能交付、短影音及公開數據各有可重跑的入口。[智研代理任務清單](agents/README.md)
-
 ## 修改與驗收
 
 在 Linux 或 WSL 的專案根目錄執行以下指令。內容編輯在 `index.html`，樣式和互動編輯在 `src/`。
