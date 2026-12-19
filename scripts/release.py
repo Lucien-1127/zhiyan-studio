@@ -1,6 +1,7 @@
 """Build the public assets and verify the exact release served by GitHub Pages."""
 
 import argparse
+import re
 from collections import Counter
 from hashlib import sha256
 from html.parser import HTMLParser
@@ -14,6 +15,33 @@ SOURCE = ROOT / "src"
 INDEX = ROOT / "index.html"
 START = "  <!-- release-assets:start -->"
 END = "  <!-- release-assets:end -->"
+
+# 價格唯一基準：調價時先改這裡，再改三處文案，check 會擋下對不上的舊價。
+# 試做 4,900／加購 3,900／兩個一起 7,900／單一做法 12,900 起／
+# 工作流＋知識庫 24,900 起／月維運 990／訂金 1,000。
+CANONICAL_PRICES = {4900, 3900, 7900, 12900, 24900, 990, 1000}
+PRICE_FILES = ("index.html", "samples.html", "src/app.js")
+PRICE_RE = re.compile(r"NT\$([0-9][0-9,]*)")
+
+
+def check_prices(texts=None):
+    """三處價格必須全在基準內，且首頁須含全部基準價，否則擋發布。"""
+    if texts is None:
+        texts = {name: (ROOT / name).read_text(encoding="utf-8") for name in PRICE_FILES}
+    problems = []
+    found = {}
+    for name, text in texts.items():
+        amounts = {int(m.replace(",", "")) for m in PRICE_RE.findall(text)}
+        found[name] = amounts
+        unknown = sorted(amounts - CANONICAL_PRICES)
+        if unknown:
+            problems.append(f"{name} 出現基準外價格 {unknown}（舊價或打錯，先改 CANONICAL_PRICES 或文案）")
+    missing_index = sorted(CANONICAL_PRICES - found.get("index.html", set()))
+    if missing_index:
+        problems.append(f"index.html 缺基準價格 {missing_index}")
+    if problems:
+        raise ValueError("價格一致性檢查失敗：" + "；".join(problems))
+    return found
 
 
 def asset_bundle():
@@ -92,6 +120,7 @@ def main():
     parser.add_argument("action", choices=("build", "check", "verify-live"))
     parser.add_argument("--url", default="https://lucien126.com/")
     args = parser.parse_args()
+    check_prices()
     html = INDEX.read_text(encoding="utf-8")
     files = asset_bundle()
     updated = with_asset_links(html, files)
